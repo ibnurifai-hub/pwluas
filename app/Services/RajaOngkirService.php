@@ -18,7 +18,7 @@ class RajaOngkirService
         $this->apiKey = env('RAJAONGKIR_API_KEY');
         $this->baseUrl = env('RAJAONGKIR_BASE_URL');
     }
-    
+
     public function getDestination(string $keyword): array
     {
         $response = $this->client->get(
@@ -31,16 +31,17 @@ class RajaOngkirService
                 'query' => [
                     'search' => $keyword,
                     'limit'  => 50,
-                ]
+                ],
+                'verify' => false, // <-- HANYA untuk lokal/dev, jangan dipakai di production
             ]
         );
 
         return json_decode(
             $response->getBody(),
             true
-        );
+        ) ?? [];
     }
-    
+
     public function getCost(string $origin, string $destination, int $weight, string $courier): array 
     {
         $response = $this->client->post(
@@ -55,13 +56,14 @@ class RajaOngkirService
                     'destination' => $destination,
                     'weight'      => $weight,
                     'courier'     => $courier,
-                ]
+                ],
+                'verify' => false, // <-- HANYA untuk lokal/dev
             ]
         );
 
         return json_decode(
             $response->getBody(),
             true
-        );
+        ) ?? [];
     }
 }
